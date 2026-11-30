@@ -1,0 +1,63 @@
+{
+  "dataset_name": "dataset_microguard.csv",
+  "total_records": 600,
+  "vulnerable_records": 400,
+  "non_vulnerable_records": 200,
+  "splits": {
+    "train": 420,
+    "val": 90,
+    "test": 90
+  },
+  "columns": [
+    {
+      "name": "id",
+      "type": "string",
+      "description": "Identificador único del registro (REC-0001 a REC-0600)."
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "description": "Fuente o repositorio de procedencia del fragmento."
+    },
+    {
+      "name": "project_group",
+      "type": "string",
+      "description": "Identificador de proyecto para partición aislada."
+    },
+    {
+      "name": "language",
+      "type": "string",
+      "description": "Lenguaje o formato (typescript, java, dockerfile, yaml)."
+    },
+    {
+      "name": "code_snippet",
+      "type": "string",
+      "description": "Fragmento de código fuente o configuración."
+    },
+    {
+      "name": "is_vulnerable",
+      "type": "integer",
+      "description": "1 = Vulnerable, 0 = No vulnerable."
+    },
+    {
+      "name": "cwe_id",
+      "type": "string",
+      "description": "Identificador oficial CWE o NONE."
+    },
+    {
+      "name": "owasp_2025",
+      "type": "string",
+      "description": "Categoría OWASP Top 10:2025 o NONE."
+    },
+    {
+      "name": "owasp_api_2023",
+      "type": "string",
+      "description": "Categoría OWASP API Security Top 10:2023 o NONE."
+    },
+    {
+      "name": "severity",
+      "type": "string",
+      "description": "Severidad técnica base asociada a la debilidad CWE."
+    }
+  ]
+}

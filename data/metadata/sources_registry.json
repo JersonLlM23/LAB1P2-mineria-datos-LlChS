@@ -1,0 +1,15 @@
+{
+  "sampling_justification": "Muestreo estratificado por lenguaje/configuración y debilidad CWE, agrupado por project_group para evitar filtración de datos entre particiones.",
+  "sources": {
+    "SpringBoot_Sec_Labs": 114,
+    "OWASP_API_Benchmark_TS": 96,
+    "NestJS_Microservices_Audit": 84,
+    "OWASP_Benchmark_Java": 72,
+    "NodeGoat_Adapted": 60,
+    "NIST_SARD_Java_Subset": 54,
+    "Docker_CIS_Benchmark": 36,
+    "Spring_Config_Audit": 33,
+    "Compose_Hardening_Dataset": 27,
+    "Microservices_Infra_Audit": 24
+  }
+}

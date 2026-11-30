@@ -1,0 +1,571 @@
+id,source,project_group,language,code_snippet,is_vulnerable,cwe_id,owasp_2025,owasp_api_2023,severity
+REC-0019,NodeGoat_Adapted,proj_ts_04,typescript,"@UseGuards(JwtAuthGuard)
+@Get('invoices/:invoiceId')
+async getInvoiceById(@Param('invoiceId') invoiceId: string) {
+  const record = await this.invoicesRepo.findOne({ where: { id: invoiceId } });
+  if (!record) throw new NotFoundException('Invoice not found');
+  return record;
+}",1,CWE-639,A01:2025,API1:2023,Alta
+REC-0020,NodeGoat_Adapted,proj_ts_04,typescript,"@Delete('admin/invoices/:invoiceId')
+async forceDeleteInvoice(@Param('invoiceId') invoiceId: string) {
+  await this.invoicesService.hardDelete(invoiceId);
+  return { deleted: true, target: invoiceId };
+}",1,CWE-285,A01:2025,API5:2023,Alta
+REC-0021,NodeGoat_Adapted,proj_ts_04,typescript,"@Post('invoices/export')
+async exportInvoice(@Body('format') format: string) {
+  const { exec } = require('child_process');
+  exec('tar -czf /tmp/invoices.tar.gz --format=' + format + ' ./exports');
+  return { status: 'queued' };
+}",1,CWE-78,A05:2025,NONE,Crítica
+REC-0022,NodeGoat_Adapted,proj_ts_04,typescript,"@Post('invoices/webhook-test')
+async testWebhook(@Body('callbackUrl') callbackUrl: string) {
+  const response = await axios.post(callbackUrl, { event: 'invoices.sync' });
+  return { status: response.status };
+}",1,CWE-918,A01:2025,API7:2023,Alta
+REC-0023,NodeGoat_Adapted,proj_ts_04,typescript,"@UseGuards(JwtAuthGuard, RolesGuard)
+@Get('invoices/:invoiceId')
+async getInvoiceSecure(@Param('invoiceId', ParseUUIDPipe) invoiceId: string, @CurrentUser() user: JwtPayload) {
+  const record = await this.invoicesRepo.findOne({ where: { id: invoiceId, ownerId: user.sub } });
+  if (!record) throw new ForbiddenException('Access denied');
+  return record;
+}",0,NONE,NONE,NONE,Ninguna
+REC-0024,NodeGoat_Adapted,proj_ts_04,typescript,"@UseGuards(JwtAuthGuard)
+@Get('invoices/search')
+async searchInvoiceSafe(@Query('term') term: string) {
+  return this.invoicesRepo.createQueryBuilder('item')
+    .where('item.title ILIKE :term', { term: `%${term}%` })
+    .getMany();
+}",0,NONE,NONE,NONE,Ninguna
+REC-0055,OWASP_API_Benchmark_TS,proj_ts_10,typescript,"@UseGuards(JwtAuthGuard)
+@Get('contracts/:contractId')
+async getContractById(@Param('contractId') contractId: string) {
+  const record = await this.contractsRepo.findOne({ where: { id: contractId } });
+  if (!record) throw new NotFoundException('Contract not found');
+  return record;
+}",1,CWE-639,A01:2025,API1:2023,Alta
+REC-0056,OWASP_API_Benchmark_TS,proj_ts_10,typescript,"@Delete('admin/contracts/:contractId')
+async forceDeleteContract(@Param('contractId') contractId: string) {
+  await this.contractsService.hardDelete(contractId);
+  return { deleted: true, target: contractId };
+}",1,CWE-285,A01:2025,API5:2023,Alta
+REC-0057,OWASP_API_Benchmark_TS,proj_ts_10,typescript,"@Post('contracts/export')
+async exportContract(@Body('format') format: string) {
+  const { exec } = require('child_process');
+  exec('tar -czf /tmp/contracts.tar.gz --format=' + format + ' ./exports');
+  return { status: 'queued' };
+}",1,CWE-78,A05:2025,NONE,Crítica
+REC-0058,OWASP_API_Benchmark_TS,proj_ts_10,typescript,"@Post('contracts/webhook-test')
+async testWebhook(@Body('callbackUrl') callbackUrl: string) {
+  const response = await axios.post(callbackUrl, { event: 'contracts.sync' });
+  return { status: response.status };
+}",1,CWE-918,A01:2025,API7:2023,Alta
+REC-0059,OWASP_API_Benchmark_TS,proj_ts_10,typescript,"@UseGuards(JwtAuthGuard, RolesGuard)
+@Get('contracts/:contractId')
+async getContractSecure(@Param('contractId', ParseUUIDPipe) contractId: string, @CurrentUser() user: JwtPayload) {
+  const record = await this.contractsRepo.findOne({ where: { id: contractId, ownerId: user.sub } });
+  if (!record) throw new ForbiddenException('Access denied');
+  return record;
+}",0,NONE,NONE,NONE,Ninguna
+REC-0060,OWASP_API_Benchmark_TS,proj_ts_10,typescript,"@UseGuards(JwtAuthGuard)
+@Get('contracts/search')
+async searchContractSafe(@Query('term') term: string) {
+  return this.contractsRepo.createQueryBuilder('item')
+    .where('item.title ILIKE :term', { term: `%${term}%` })
+    .getMany();
+}",0,NONE,NONE,NONE,Ninguna
+REC-0085,OWASP_API_Benchmark_TS,proj_ts_15,typescript,"@UseGuards(JwtAuthGuard)
+@Get('orders/:orderId')
+async getOrderById(@Param('orderId') orderId: string) {
+  const record = await this.ordersRepo.findOne({ where: { id: orderId } });
+  if (!record) throw new NotFoundException('Order not found');
+  return record;
+}",1,CWE-639,A01:2025,API1:2023,Alta
+REC-0086,OWASP_API_Benchmark_TS,proj_ts_15,typescript,"@Delete('admin/orders/:orderId')
+async forceDeleteOrder(@Param('orderId') orderId: string) {
+  await this.ordersService.hardDelete(orderId);
+  return { deleted: true, target: orderId };
+}",1,CWE-285,A01:2025,API5:2023,Alta
+REC-0087,OWASP_API_Benchmark_TS,proj_ts_15,typescript,"@Get('orders/search')
+async searchOrder(@Query('term') term: string) {
+  const rawQuery = ""SELECT * FROM orders WHERE status = '"" + term + ""'"";
+  return this.dataSource.query(rawQuery);
+}",1,CWE-89,A05:2025,NONE,Crítica
+REC-0088,OWASP_API_Benchmark_TS,proj_ts_15,typescript,"@Patch('orders/:orderId/approve')
+async approveOrder(@Param('orderId') orderId: string, @Body() payload: UpdateOrderDto) {
+  return this.ordersService.updateStatus(orderId, payload.status);
+}",1,CWE-306,A07:2025,API2:2023,Crítica
+REC-0089,OWASP_API_Benchmark_TS,proj_ts_15,typescript,"@UseGuards(JwtAuthGuard, RolesGuard)
+@Get('orders/:orderId')
+async getOrderSecure(@Param('orderId', ParseUUIDPipe) orderId: string, @CurrentUser() user: JwtPayload) {
+  const record = await this.ordersRepo.findOne({ where: { id: orderId, ownerId: user.sub } });
+  if (!record) throw new ForbiddenException('Access denied');
+  return record;
+}",0,NONE,NONE,NONE,Ninguna
+REC-0090,OWASP_API_Benchmark_TS,proj_ts_15,typescript,"@UseGuards(JwtAuthGuard)
+@Get('orders/search')
+async searchOrderSafe(@Query('term') term: string) {
+  return this.ordersRepo.createQueryBuilder('item')
+    .where('item.title ILIKE :term', { term: `%${term}%` })
+    .getMany();
+}",0,NONE,NONE,NONE,Ninguna
+REC-0139,NodeGoat_Adapted,proj_ts_04,typescript,"@UseGuards(JwtAuthGuard)
+@Get('reports/:reportId')
+async getReportById(@Param('reportId') reportId: string) {
+  const record = await this.reportsRepo.findOne({ where: { id: reportId } });
+  if (!record) throw new NotFoundException('Report not found');
+  return record;
+}",1,CWE-639,A01:2025,API1:2023,Alta
+REC-0140,NodeGoat_Adapted,proj_ts_04,typescript,"@Delete('admin/reports/:reportId')
+async forceDeleteReport(@Param('reportId') reportId: string) {
+  await this.reportsService.hardDelete(reportId);
+  return { deleted: true, target: reportId };
+}",1,CWE-285,A01:2025,API5:2023,Alta
+REC-0141,NodeGoat_Adapted,proj_ts_04,typescript,"@Post('reports/export')
+async exportReport(@Body('format') format: string) {
+  const { exec } = require('child_process');
+  exec('tar -czf /tmp/reports.tar.gz --format=' + format + ' ./exports');
+  return { status: 'queued' };
+}",1,CWE-78,A05:2025,NONE,Crítica
+REC-0142,NodeGoat_Adapted,proj_ts_04,typescript,"@Post('reports/webhook-test')
+async testWebhook(@Body('callbackUrl') callbackUrl: string) {
+  const response = await axios.post(callbackUrl, { event: 'reports.sync' });
+  return { status: response.status };
+}",1,CWE-918,A01:2025,API7:2023,Alta
+REC-0143,NodeGoat_Adapted,proj_ts_04,typescript,"@UseGuards(JwtAuthGuard, RolesGuard)
+@Get('reports/:reportId')
+async getReportSecure(@Param('reportId', ParseUUIDPipe) reportId: string, @CurrentUser() user: JwtPayload) {
+  const record = await this.reportsRepo.findOne({ where: { id: reportId, ownerId: user.sub } });
+  if (!record) throw new ForbiddenException('Access denied');
+  return record;
+}",0,NONE,NONE,NONE,Ninguna
+REC-0144,NodeGoat_Adapted,proj_ts_04,typescript,"@UseGuards(JwtAuthGuard)
+@Get('reports/search')
+async searchReportSafe(@Query('term') term: string) {
+  return this.reportsRepo.createQueryBuilder('item')
+    .where('item.title ILIKE :term', { term: `%${term}%` })
+    .getMany();
+}",0,NONE,NONE,NONE,Ninguna
+REC-0175,OWASP_API_Benchmark_TS,proj_ts_10,typescript,"@UseGuards(JwtAuthGuard)
+@Get('invoices/:invoiceId')
+async getInvoiceById(@Param('invoiceId') invoiceId: string) {
+  const record = await this.invoicesRepo.findOne({ where: { id: invoiceId } });
+  if (!record) throw new NotFoundException('Invoice not found');
+  return record;
+}",1,CWE-639,A01:2025,API1:2023,Alta
+REC-0176,OWASP_API_Benchmark_TS,proj_ts_10,typescript,"@Delete('admin/invoices/:invoiceId')
+async forceDeleteInvoice(@Param('invoiceId') invoiceId: string) {
+  await this.invoicesService.hardDelete(invoiceId);
+  return { deleted: true, target: invoiceId };
+}",1,CWE-285,A01:2025,API5:2023,Alta
+REC-0177,OWASP_API_Benchmark_TS,proj_ts_10,typescript,"@Post('invoices/export')
+async exportInvoice(@Body('format') format: string) {
+  const { exec } = require('child_process');
+  exec('tar -czf /tmp/invoices.tar.gz --format=' + format + ' ./exports');
+  return { status: 'queued' };
+}",1,CWE-78,A05:2025,NONE,Crítica
+REC-0178,OWASP_API_Benchmark_TS,proj_ts_10,typescript,"@Post('invoices/webhook-test')
+async testWebhook(@Body('callbackUrl') callbackUrl: string) {
+  const response = await axios.post(callbackUrl, { event: 'invoices.sync' });
+  return { status: response.status };
+}",1,CWE-918,A01:2025,API7:2023,Alta
+REC-0179,OWASP_API_Benchmark_TS,proj_ts_10,typescript,"@UseGuards(JwtAuthGuard, RolesGuard)
+@Get('invoices/:invoiceId')
+async getInvoiceSecure(@Param('invoiceId', ParseUUIDPipe) invoiceId: string, @CurrentUser() user: JwtPayload) {
+  const record = await this.invoicesRepo.findOne({ where: { id: invoiceId, ownerId: user.sub } });
+  if (!record) throw new ForbiddenException('Access denied');
+  return record;
+}",0,NONE,NONE,NONE,Ninguna
+REC-0180,OWASP_API_Benchmark_TS,proj_ts_10,typescript,"@UseGuards(JwtAuthGuard)
+@Get('invoices/search')
+async searchInvoiceSafe(@Query('term') term: string) {
+  return this.invoicesRepo.createQueryBuilder('item')
+    .where('item.title ILIKE :term', { term: `%${term}%` })
+    .getMany();
+}",0,NONE,NONE,NONE,Ninguna
+REC-0205,OWASP_API_Benchmark_TS,proj_ts_15,typescript,"@UseGuards(JwtAuthGuard)
+@Get('shipments/:shipmentId')
+async getShipmentById(@Param('shipmentId') shipmentId: string) {
+  const record = await this.shipmentsRepo.findOne({ where: { id: shipmentId } });
+  if (!record) throw new NotFoundException('Shipment not found');
+  return record;
+}",1,CWE-639,A01:2025,API1:2023,Alta
+REC-0206,OWASP_API_Benchmark_TS,proj_ts_15,typescript,"@Delete('admin/shipments/:shipmentId')
+async forceDeleteShipment(@Param('shipmentId') shipmentId: string) {
+  await this.shipmentsService.hardDelete(shipmentId);
+  return { deleted: true, target: shipmentId };
+}",1,CWE-285,A01:2025,API5:2023,Alta
+REC-0207,OWASP_API_Benchmark_TS,proj_ts_15,typescript,"@Get('shipments/search')
+async searchShipment(@Query('term') term: string) {
+  const rawQuery = ""SELECT * FROM shipments WHERE status = '"" + term + ""'"";
+  return this.dataSource.query(rawQuery);
+}",1,CWE-89,A05:2025,NONE,Crítica
+REC-0208,OWASP_API_Benchmark_TS,proj_ts_15,typescript,"@Patch('shipments/:shipmentId/approve')
+async approveShipment(@Param('shipmentId') shipmentId: string, @Body() payload: UpdateShipmentDto) {
+  return this.shipmentsService.updateStatus(shipmentId, payload.status);
+}",1,CWE-306,A07:2025,API2:2023,Crítica
+REC-0209,OWASP_API_Benchmark_TS,proj_ts_15,typescript,"@UseGuards(JwtAuthGuard, RolesGuard)
+@Get('shipments/:shipmentId')
+async getShipmentSecure(@Param('shipmentId', ParseUUIDPipe) shipmentId: string, @CurrentUser() user: JwtPayload) {
+  const record = await this.shipmentsRepo.findOne({ where: { id: shipmentId, ownerId: user.sub } });
+  if (!record) throw new ForbiddenException('Access denied');
+  return record;
+}",0,NONE,NONE,NONE,Ninguna
+REC-0210,OWASP_API_Benchmark_TS,proj_ts_15,typescript,"@UseGuards(JwtAuthGuard)
+@Get('shipments/search')
+async searchShipmentSafe(@Query('term') term: string) {
+  return this.shipmentsRepo.createQueryBuilder('item')
+    .where('item.title ILIKE :term', { term: `%${term}%` })
+    .getMany();
+}",0,NONE,NONE,NONE,Ninguna
+REC-0247,NIST_SARD_Java_Subset,proj_java_02,java,"@GetMapping(""/api/reports/filter"")
+public List<Report> filterReports(@RequestParam String code) {
+    String query = ""SELECT * FROM reports WHERE tracking_code = '"" + code + ""'"";
+    return jdbcTemplate.query(query, new BeanPropertyRowMapper<>(Report.class));
+}",1,CWE-89,A05:2025,NONE,Crítica
+REC-0248,NIST_SARD_Java_Subset,proj_java_02,java,"@GetMapping(""/api/reports/{reportId}"")
+public ResponseEntity<Report> getReport(@PathVariable Long reportId) {
+    Report entity = reportsRepository.findById(reportId).orElseThrow();
+    return ResponseEntity.ok(entity);
+}",1,CWE-639,A01:2025,API1:2023,Alta
+REC-0249,NIST_SARD_Java_Subset,proj_java_02,java,"@Service
+public class ReportSignerService {
+    private static final String JWT_SIGNING_KEY = ""SuperSecretKey2026_Hardcoded_1"";
+    public Algorithm getAlgorithm() {
+        return Algorithm.HMAC256(JWT_SIGNING_KEY);
+    }
+}",1,CWE-798,A04:2025,API2:2023,Crítica
+REC-0250,NIST_SARD_Java_Subset,proj_java_02,java,"@ExceptionHandler(Exception.class)
+public ResponseEntity<String> handleReportError(Exception ex) {
+    StringWriter sw = new StringWriter();
+    ex.printStackTrace(new PrintWriter(sw));
+    return ResponseEntity.status(500).body(sw.toString());
+}",1,CWE-209,A10:2025,API8:2023,Baja
+REC-0251,NIST_SARD_Java_Subset,proj_java_02,java,"@PreAuthorize(""hasRole('USER')"")
+@GetMapping(""/api/reports/{reportId}"")
+public ResponseEntity<Report> getReportOwned(@PathVariable Long reportId, Principal principal) {
+    return reportsRepository.findByIdAndOwnerUsername(reportId, principal.getName())
+            .map(ResponseEntity::ok)
+            .orElse(ResponseEntity.status(HttpStatus.FORBIDDEN).build());
+}",0,NONE,NONE,NONE,Ninguna
+REC-0252,NIST_SARD_Java_Subset,proj_java_02,java,"@GetMapping(""/api/reports/filter"")
+public List<Report> filterReportsSafe(@RequestParam String code) {
+    String sql = ""SELECT * FROM reports WHERE tracking_code = ?"";
+    return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(Report.class), code);
+}",0,NONE,NONE,NONE,Ninguna
+REC-0253,SpringBoot_Sec_Labs,proj_java_03,java,"@GetMapping(""/api/payments/filter"")
+public List<Payment> filterPayments(@RequestParam String code) {
+    String query = ""SELECT * FROM payments WHERE tracking_code = '"" + code + ""'"";
+    return jdbcTemplate.query(query, new BeanPropertyRowMapper<>(Payment.class));
+}",1,CWE-89,A05:2025,NONE,Crítica
+REC-0254,SpringBoot_Sec_Labs,proj_java_03,java,"@GetMapping(""/api/payments/{paymentId}"")
+public ResponseEntity<Payment> getPayment(@PathVariable Long paymentId) {
+    Payment entity = paymentsRepository.findById(paymentId).orElseThrow();
+    return ResponseEntity.ok(entity);
+}",1,CWE-639,A01:2025,API1:2023,Alta
+REC-0255,SpringBoot_Sec_Labs,proj_java_03,java,"public String hashPaymentToken(String rawToken) throws Exception {
+    MessageDigest md = MessageDigest.getInstance(""MD5"");
+    byte[] digest = md.digest(rawToken.getBytes(StandardCharsets.UTF_8));
+    return HexFormat.of().formatHex(digest);
+}",1,CWE-327,A04:2025,NONE,Alta
+REC-0256,SpringBoot_Sec_Labs,proj_java_03,java,"@ExceptionHandler(Exception.class)
+public ResponseEntity<String> handlePaymentError(Exception ex) {
+    StringWriter sw = new StringWriter();
+    ex.printStackTrace(new PrintWriter(sw));
+    return ResponseEntity.status(500).body(sw.toString());
+}",1,CWE-209,A10:2025,API8:2023,Baja
+REC-0257,SpringBoot_Sec_Labs,proj_java_03,java,"@PreAuthorize(""hasRole('USER')"")
+@GetMapping(""/api/payments/{paymentId}"")
+public ResponseEntity<Payment> getPaymentOwned(@PathVariable Long paymentId, Principal principal) {
+    return paymentsRepository.findByIdAndOwnerUsername(paymentId, principal.getName())
+            .map(ResponseEntity::ok)
+            .orElse(ResponseEntity.status(HttpStatus.FORBIDDEN).build());
+}",0,NONE,NONE,NONE,Ninguna
+REC-0258,SpringBoot_Sec_Labs,proj_java_03,java,"@GetMapping(""/api/payments/filter"")
+public List<Payment> filterPaymentsSafe(@RequestParam String code) {
+    String sql = ""SELECT * FROM payments WHERE tracking_code = ?"";
+    return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(Payment.class), code);
+}",0,NONE,NONE,NONE,Ninguna
+REC-0301,NIST_SARD_Java_Subset,proj_java_11,java,"@GetMapping(""/api/reports/filter"")
+public List<Report> filterReports(@RequestParam String code) {
+    String query = ""SELECT * FROM reports WHERE tracking_code = '"" + code + ""'"";
+    return jdbcTemplate.query(query, new BeanPropertyRowMapper<>(Report.class));
+}",1,CWE-89,A05:2025,NONE,Crítica
+REC-0302,NIST_SARD_Java_Subset,proj_java_11,java,"@GetMapping(""/api/reports/{reportId}"")
+public ResponseEntity<Report> getReport(@PathVariable Long reportId) {
+    Report entity = reportsRepository.findById(reportId).orElseThrow();
+    return ResponseEntity.ok(entity);
+}",1,CWE-639,A01:2025,API1:2023,Alta
+REC-0303,NIST_SARD_Java_Subset,proj_java_11,java,"public String hashReportToken(String rawToken) throws Exception {
+    MessageDigest md = MessageDigest.getInstance(""MD5"");
+    byte[] digest = md.digest(rawToken.getBytes(StandardCharsets.UTF_8));
+    return HexFormat.of().formatHex(digest);
+}",1,CWE-327,A04:2025,NONE,Alta
+REC-0304,NIST_SARD_Java_Subset,proj_java_11,java,"@ExceptionHandler(Exception.class)
+public ResponseEntity<String> handleReportError(Exception ex) {
+    StringWriter sw = new StringWriter();
+    ex.printStackTrace(new PrintWriter(sw));
+    return ResponseEntity.status(500).body(sw.toString());
+}",1,CWE-209,A10:2025,API8:2023,Baja
+REC-0305,NIST_SARD_Java_Subset,proj_java_11,java,"@PreAuthorize(""hasRole('USER')"")
+@GetMapping(""/api/reports/{reportId}"")
+public ResponseEntity<Report> getReportOwned(@PathVariable Long reportId, Principal principal) {
+    return reportsRepository.findByIdAndOwnerUsername(reportId, principal.getName())
+            .map(ResponseEntity::ok)
+            .orElse(ResponseEntity.status(HttpStatus.FORBIDDEN).build());
+}",0,NONE,NONE,NONE,Ninguna
+REC-0306,NIST_SARD_Java_Subset,proj_java_11,java,"@GetMapping(""/api/reports/filter"")
+public List<Report> filterReportsSafe(@RequestParam String code) {
+    String sql = ""SELECT * FROM reports WHERE tracking_code = ?"";
+    return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(Report.class), code);
+}",0,NONE,NONE,NONE,Ninguna
+REC-0367,OWASP_Benchmark_Java,proj_java_02,java,"@GetMapping(""/api/orders/filter"")
+public List<Order> filterOrders(@RequestParam String code) {
+    String query = ""SELECT * FROM orders WHERE tracking_code = '"" + code + ""'"";
+    return jdbcTemplate.query(query, new BeanPropertyRowMapper<>(Order.class));
+}",1,CWE-89,A05:2025,NONE,Crítica
+REC-0368,OWASP_Benchmark_Java,proj_java_02,java,"@GetMapping(""/api/orders/{orderId}"")
+public ResponseEntity<Order> getOrder(@PathVariable Long orderId) {
+    Order entity = ordersRepository.findById(orderId).orElseThrow();
+    return ResponseEntity.ok(entity);
+}",1,CWE-639,A01:2025,API1:2023,Alta
+REC-0369,OWASP_Benchmark_Java,proj_java_02,java,"@Service
+public class OrderSignerService {
+    private static final String JWT_SIGNING_KEY = ""SuperSecretKey2026_Hardcoded_21"";
+    public Algorithm getAlgorithm() {
+        return Algorithm.HMAC256(JWT_SIGNING_KEY);
+    }
+}",1,CWE-798,A04:2025,API2:2023,Crítica
+REC-0370,OWASP_Benchmark_Java,proj_java_02,java,"@ExceptionHandler(Exception.class)
+public ResponseEntity<String> handleOrderError(Exception ex) {
+    StringWriter sw = new StringWriter();
+    ex.printStackTrace(new PrintWriter(sw));
+    return ResponseEntity.status(500).body(sw.toString());
+}",1,CWE-209,A10:2025,API8:2023,Baja
+REC-0371,OWASP_Benchmark_Java,proj_java_02,java,"@PreAuthorize(""hasRole('USER')"")
+@GetMapping(""/api/orders/{orderId}"")
+public ResponseEntity<Order> getOrderOwned(@PathVariable Long orderId, Principal principal) {
+    return ordersRepository.findByIdAndOwnerUsername(orderId, principal.getName())
+            .map(ResponseEntity::ok)
+            .orElse(ResponseEntity.status(HttpStatus.FORBIDDEN).build());
+}",0,NONE,NONE,NONE,Ninguna
+REC-0372,OWASP_Benchmark_Java,proj_java_02,java,"@GetMapping(""/api/orders/filter"")
+public List<Order> filterOrdersSafe(@RequestParam String code) {
+    String sql = ""SELECT * FROM orders WHERE tracking_code = ?"";
+    return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(Order.class), code);
+}",0,NONE,NONE,NONE,Ninguna
+REC-0373,SpringBoot_Sec_Labs,proj_java_03,java,"@GetMapping(""/api/profiles/filter"")
+public List<Profile> filterProfiles(@RequestParam String code) {
+    String query = ""SELECT * FROM profiles WHERE tracking_code = '"" + code + ""'"";
+    return jdbcTemplate.query(query, new BeanPropertyRowMapper<>(Profile.class));
+}",1,CWE-89,A05:2025,NONE,Crítica
+REC-0374,SpringBoot_Sec_Labs,proj_java_03,java,"@GetMapping(""/api/profiles/{profileId}"")
+public ResponseEntity<Profile> getProfile(@PathVariable Long profileId) {
+    Profile entity = profilesRepository.findById(profileId).orElseThrow();
+    return ResponseEntity.ok(entity);
+}",1,CWE-639,A01:2025,API1:2023,Alta
+REC-0375,SpringBoot_Sec_Labs,proj_java_03,java,"public String hashProfileToken(String rawToken) throws Exception {
+    MessageDigest md = MessageDigest.getInstance(""MD5"");
+    byte[] digest = md.digest(rawToken.getBytes(StandardCharsets.UTF_8));
+    return HexFormat.of().formatHex(digest);
+}",1,CWE-327,A04:2025,NONE,Alta
+REC-0376,SpringBoot_Sec_Labs,proj_java_03,java,"@ExceptionHandler(Exception.class)
+public ResponseEntity<String> handleProfileError(Exception ex) {
+    StringWriter sw = new StringWriter();
+    ex.printStackTrace(new PrintWriter(sw));
+    return ResponseEntity.status(500).body(sw.toString());
+}",1,CWE-209,A10:2025,API8:2023,Baja
+REC-0377,SpringBoot_Sec_Labs,proj_java_03,java,"@PreAuthorize(""hasRole('USER')"")
+@GetMapping(""/api/profiles/{profileId}"")
+public ResponseEntity<Profile> getProfileOwned(@PathVariable Long profileId, Principal principal) {
+    return profilesRepository.findByIdAndOwnerUsername(profileId, principal.getName())
+            .map(ResponseEntity::ok)
+            .orElse(ResponseEntity.status(HttpStatus.FORBIDDEN).build());
+}",0,NONE,NONE,NONE,Ninguna
+REC-0378,SpringBoot_Sec_Labs,proj_java_03,java,"@GetMapping(""/api/profiles/filter"")
+public List<Profile> filterProfilesSafe(@RequestParam String code) {
+    String sql = ""SELECT * FROM profiles WHERE tracking_code = ?"";
+    return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(Profile.class), code);
+}",0,NONE,NONE,NONE,Ninguna
+REC-0421,SpringBoot_Sec_Labs,proj_java_11,java,"@GetMapping(""/api/invoices/filter"")
+public List<Invoice> filterInvoices(@RequestParam String code) {
+    String query = ""SELECT * FROM invoices WHERE tracking_code = '"" + code + ""'"";
+    return jdbcTemplate.query(query, new BeanPropertyRowMapper<>(Invoice.class));
+}",1,CWE-89,A05:2025,NONE,Crítica
+REC-0422,SpringBoot_Sec_Labs,proj_java_11,java,"@GetMapping(""/api/invoices/{invoiceId}"")
+public ResponseEntity<Invoice> getInvoice(@PathVariable Long invoiceId) {
+    Invoice entity = invoicesRepository.findById(invoiceId).orElseThrow();
+    return ResponseEntity.ok(entity);
+}",1,CWE-639,A01:2025,API1:2023,Alta
+REC-0423,SpringBoot_Sec_Labs,proj_java_11,java,"public String hashInvoiceToken(String rawToken) throws Exception {
+    MessageDigest md = MessageDigest.getInstance(""MD5"");
+    byte[] digest = md.digest(rawToken.getBytes(StandardCharsets.UTF_8));
+    return HexFormat.of().formatHex(digest);
+}",1,CWE-327,A04:2025,NONE,Alta
+REC-0424,SpringBoot_Sec_Labs,proj_java_11,java,"@ExceptionHandler(Exception.class)
+public ResponseEntity<String> handleInvoiceError(Exception ex) {
+    StringWriter sw = new StringWriter();
+    ex.printStackTrace(new PrintWriter(sw));
+    return ResponseEntity.status(500).body(sw.toString());
+}",1,CWE-209,A10:2025,API8:2023,Baja
+REC-0425,SpringBoot_Sec_Labs,proj_java_11,java,"@PreAuthorize(""hasRole('USER')"")
+@GetMapping(""/api/invoices/{invoiceId}"")
+public ResponseEntity<Invoice> getInvoiceOwned(@PathVariable Long invoiceId, Principal principal) {
+    return invoicesRepository.findByIdAndOwnerUsername(invoiceId, principal.getName())
+            .map(ResponseEntity::ok)
+            .orElse(ResponseEntity.status(HttpStatus.FORBIDDEN).build());
+}",0,NONE,NONE,NONE,Ninguna
+REC-0426,SpringBoot_Sec_Labs,proj_java_11,java,"@GetMapping(""/api/invoices/filter"")
+public List<Invoice> filterInvoicesSafe(@RequestParam String code) {
+    String sql = ""SELECT * FROM invoices WHERE tracking_code = ?"";
+    return jdbcTemplate.query(sql, new BeanPropertyRowMapper<>(Invoice.class), code);
+}",0,NONE,NONE,NONE,Ninguna
+REC-0484,Docker_CIS_Benchmark,proj_cfg_02,dockerfile,"FROM eclipse-temurin:21-jdk
+WORKDIR /opt/profiles-service
+COPY target/profiles-0.0.1.jar app.jar
+USER root
+EXPOSE 8080 5005
+ENTRYPOINT [""java"", ""-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005"", ""-jar"", ""app.jar""]",1,CWE-250,A02:2025,API8:2023,Media
+REC-0485,Compose_Hardening_Dataset,proj_cfg_02,yaml,"cors:
+  allowed-origins: ""*""
+  allowed-methods: ""*""
+  allow-credentials: true
+debug: true
+logging:
+  level:
+    root: TRACE",1,CWE-16,A02:2025,API8:2023,Media
+REC-0486,Compose_Hardening_Dataset,proj_cfg_02,yaml,"server:
+  port: 8080
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  jpa:
+    show-sql: false
+cors:
+  allowed-origins: ""https://app.miempresa.com""",0,NONE,NONE,NONE,Ninguna
+REC-0508,Docker_CIS_Benchmark,proj_cfg_10,dockerfile,"FROM eclipse-temurin:21-jdk
+WORKDIR /opt/documents-service
+COPY target/documents-0.0.1.jar app.jar
+USER root
+EXPOSE 8080 5005
+ENTRYPOINT [""java"", ""-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005"", ""-jar"", ""app.jar""]",1,CWE-250,A02:2025,API8:2023,Media
+REC-0509,Compose_Hardening_Dataset,proj_cfg_10,yaml,"cors:
+  allowed-origins: ""*""
+  allowed-methods: ""*""
+  allow-credentials: true
+debug: true
+logging:
+  level:
+    root: TRACE",1,CWE-16,A02:2025,API8:2023,Media
+REC-0510,Spring_Config_Audit,proj_cfg_10,yaml,"server:
+  port: 8080
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  jpa:
+    show-sql: false
+cors:
+  allowed-origins: ""https://app.miempresa.com""",0,NONE,NONE,NONE,Ninguna
+REC-0514,Docker_CIS_Benchmark,proj_cfg_12,dockerfile,"FROM eclipse-temurin:21-jdk
+WORKDIR /opt/invoices-service
+COPY target/invoices-0.0.1.jar app.jar
+USER root
+EXPOSE 8080 5005
+ENTRYPOINT [""java"", ""-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005"", ""-jar"", ""app.jar""]",1,CWE-250,A02:2025,API8:2023,Media
+REC-0515,Spring_Config_Audit,proj_cfg_12,yaml,"cors:
+  allowed-origins: ""*""
+  allowed-methods: ""*""
+  allow-credentials: true
+debug: true
+logging:
+  level:
+    root: TRACE",1,CWE-16,A02:2025,API8:2023,Media
+REC-0516,Spring_Config_Audit,proj_cfg_12,yaml,"server:
+  port: 8080
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  jpa:
+    show-sql: false
+cors:
+  allowed-origins: ""https://app.miempresa.com""",0,NONE,NONE,NONE,Ninguna
+REC-0544,Docker_CIS_Benchmark,proj_cfg_02,dockerfile,"FROM eclipse-temurin:21-jdk
+WORKDIR /opt/documents-service
+COPY target/documents-0.0.1.jar app.jar
+USER root
+EXPOSE 8080 5005
+ENTRYPOINT [""java"", ""-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005"", ""-jar"", ""app.jar""]",1,CWE-250,A02:2025,API8:2023,Media
+REC-0545,Compose_Hardening_Dataset,proj_cfg_02,yaml,"cors:
+  allowed-origins: ""*""
+  allowed-methods: ""*""
+  allow-credentials: true
+debug: true
+logging:
+  level:
+    root: TRACE",1,CWE-16,A02:2025,API8:2023,Media
+REC-0546,Spring_Config_Audit,proj_cfg_02,yaml,"server:
+  port: 8080
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  jpa:
+    show-sql: false
+cors:
+  allowed-origins: ""https://app.miempresa.com""",0,NONE,NONE,NONE,Ninguna
+REC-0568,Microservices_Infra_Audit,proj_cfg_10,dockerfile,"FROM eclipse-temurin:21-jdk
+WORKDIR /opt/orders-service
+COPY target/orders-0.0.1.jar app.jar
+USER root
+EXPOSE 8080 5005
+ENTRYPOINT [""java"", ""-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005"", ""-jar"", ""app.jar""]",1,CWE-250,A02:2025,API8:2023,Media
+REC-0569,Spring_Config_Audit,proj_cfg_10,yaml,"cors:
+  allowed-origins: ""*""
+  allowed-methods: ""*""
+  allow-credentials: true
+debug: true
+logging:
+  level:
+    root: TRACE",1,CWE-16,A02:2025,API8:2023,Media
+REC-0570,Spring_Config_Audit,proj_cfg_10,yaml,"server:
+  port: 8080
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  jpa:
+    show-sql: false
+cors:
+  allowed-origins: ""https://app.miempresa.com""",0,NONE,NONE,NONE,Ninguna
+REC-0574,Docker_CIS_Benchmark,proj_cfg_12,dockerfile,"FROM eclipse-temurin:21-jdk
+WORKDIR /opt/contracts-service
+COPY target/contracts-0.0.1.jar app.jar
+USER root
+EXPOSE 8080 5005
+ENTRYPOINT [""java"", ""-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005"", ""-jar"", ""app.jar""]",1,CWE-250,A02:2025,API8:2023,Media
+REC-0575,Spring_Config_Audit,proj_cfg_12,yaml,"cors:
+  allowed-origins: ""*""
+  allowed-methods: ""*""
+  allow-credentials: true
+debug: true
+logging:
+  level:
+    root: TRACE",1,CWE-16,A02:2025,API8:2023,Media
+REC-0576,Compose_Hardening_Dataset,proj_cfg_12,yaml,"server:
+  port: 8080
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  jpa:
+    show-sql: false
+cors:
+  allowed-origins: ""https://app.miempresa.com""",0,NONE,NONE,NONE,Ninguna

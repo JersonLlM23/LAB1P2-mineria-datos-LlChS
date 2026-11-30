@@ -1,0 +1,5 @@
+Metadata-Version: 2.4
+Name: microguard
+Version: 1.0.0
+Summary: Herramienta CLI de minería de datos para detección de vulnerabilidades OWASP en microservicios
+Requires-Python: >=3.10

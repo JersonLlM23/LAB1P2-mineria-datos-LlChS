@@ -1,0 +1,79 @@
+{
+  "CWE-639": {
+    "name": "Authorization Bypass Through User-Controlled Key (IDOR/BOLA)",
+    "owasp_2025": "A01:2025",
+    "owasp_api_2023": "API1:2023",
+    "severity": "Alta",
+    "remediation": "Validar explícitamente que el ID del recurso pertenezca al usuario autenticado (ej. req.user.sub o Principal) antes de devolver o modificar datos."
+  },
+  "CWE-285": {
+    "name": "Improper Authorization (BFLA)",
+    "owasp_2025": "A01:2025",
+    "owasp_api_2023": "API5:2023",
+    "severity": "Alta",
+    "remediation": "Aplicar guards o anotaciones de control de acceso basado en roles (@Roles, @PreAuthorize) en todos los endpoints administrativos o sensibles."
+  },
+  "CWE-918": {
+    "name": "Server-Side Request Forgery (SSRF)",
+    "owasp_2025": "A01:2025",
+    "owasp_api_2023": "API7:2023",
+    "severity": "Alta",
+    "remediation": "Validar las URLs externas contra una lista blanca de dominios permitidos y bloquear rangos de IP internas (127.0.0.1, 169.254.169.254)."
+  },
+  "CWE-16": {
+    "name": "Configuration / Security Misconfiguration",
+    "owasp_2025": "A02:2025",
+    "owasp_api_2023": "API8:2023",
+    "severity": "Media",
+    "remediation": "Restringir orígenes CORS permitidos, deshabilitar modos de depuración en producción y limitar puertos expuestos en contenedores."
+  },
+  "CWE-250": {
+    "name": "Execution with Unnecessary Privileges",
+    "owasp_2025": "A02:2025",
+    "owasp_api_2023": "API8:2023",
+    "severity": "Media",
+    "remediation": "Configurar un usuario sin privilegios (USER node / USER appuser) en el Dockerfile en lugar de ejecutar el servicio como root."
+  },
+  "CWE-798": {
+    "name": "Use of Hard-coded Credentials",
+    "owasp_2025": "A04:2025",
+    "owasp_api_2023": "API2:2023",
+    "severity": "Crítica",
+    "remediation": "Mover secretos, contraseñas y claves JWT a variables de entorno seguras o gestores de secretos; nunca incluirlas en código ni YAML."
+  },
+  "CWE-327": {
+    "name": "Use of a Broken or Risky Cryptographic Algorithm",
+    "owasp_2025": "A04:2025",
+    "owasp_api_2023": "NONE",
+    "severity": "Alta",
+    "remediation": "Reemplazar algoritmos débiles (MD5, SHA-1, DES/ECB) por SHA-256/SHA-3, AES-256-GCM o Argon2id/bcrypt para contraseñas."
+  },
+  "CWE-89": {
+    "name": "SQL Injection",
+    "owasp_2025": "A05:2025",
+    "owasp_api_2023": "NONE",
+    "severity": "Crítica",
+    "remediation": "Utilizar consultas parametrizadas, PreparedStatements o métodos seguros del ORM en lugar de concatenar entradas del usuario en cadenas SQL."
+  },
+  "CWE-78": {
+    "name": "OS Command Injection",
+    "owasp_2025": "A05:2025",
+    "owasp_api_2023": "NONE",
+    "severity": "Crítica",
+    "remediation": "Evitar llamadas dinámicas al intérprete del sistema (exec, ProcessBuilder con shell) usando entradas del usuario; validar argumentos estrictamente."
+  },
+  "CWE-306": {
+    "name": "Missing Authentication for Critical Function",
+    "owasp_2025": "A07:2025",
+    "owasp_api_2023": "API2:2023",
+    "severity": "Crítica",
+    "remediation": "Proteger los endpoints que exponen o alteran información mediante middlewares de autenticación JWT/OAuth2 verificados."
+  },
+  "CWE-209": {
+    "name": "Generation of Error Message Containing Sensitive Information",
+    "owasp_2025": "A10:2025",
+    "owasp_api_2023": "API8:2023",
+    "severity": "Baja",
+    "remediation": "Capturar excepciones internamente con logs estructurados y devolver mensajes genéricos al cliente sin stack traces ni detalles de BD."
+  }
+}

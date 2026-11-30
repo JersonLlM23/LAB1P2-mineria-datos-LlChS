@@ -1,0 +1,49 @@
+{
+  "binary_model": "RandomForest",
+  "multilabel_model": "LogisticRegression_OVR",
+  "owasp_classes": [
+    "A01:2025",
+    "A02:2025",
+    "A04:2025",
+    "A05:2025",
+    "A07:2025",
+    "A10:2025",
+    "API1:2023",
+    "API2:2023",
+    "API5:2023",
+    "API7:2023",
+    "API8:2023"
+  ],
+  "binary_comparison_val": [
+    {
+      "Algoritmo": "RandomForest",
+      "Precision_Val": 1.0,
+      "Recall_Val": 1.0,
+      "F1_Val": 1.0
+    },
+    {
+      "Algoritmo": "GradientBoosting",
+      "Precision_Val": 1.0,
+      "Recall_Val": 1.0,
+      "F1_Val": 1.0
+    }
+  ],
+  "multilabel_comparison_val": [
+    {
+      "Algoritmo": "LogisticRegression_OVR",
+      "F1_Macro_Val": 1.0,
+      "F1_Micro_Val": 1.0
+    },
+    {
+      "Algoritmo": "CalibratedLinearSVC_OVR",
+      "F1_Macro_Val": 1.0,
+      "F1_Micro_Val": 1.0
+    }
+  ],
+  "test_binary_metrics": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0
+  },
+  "test_multilabel_macro_f1": 1.0
+}
