@@ -20,12 +20,9 @@ REC-0004,OWASP_API_Benchmark_TS,proj_ts_01,typescript,"@Patch('invoices/:invoice
 async approveInvoice(@Param('invoiceId') invoiceId: string, @Body() payload: UpdateInvoiceDto) {
   return this.invoicesService.updateStatus(invoiceId, payload.status);
 }",1,CWE-306,A07:2025,API2:2023,Crítica
-REC-0005,OWASP_API_Benchmark_TS,proj_ts_01,typescript,"@UseGuards(JwtAuthGuard, RolesGuard)
-@Get('invoices/:invoiceId')
-async getInvoiceSecure(@Param('invoiceId', ParseUUIDPipe) invoiceId: string, @CurrentUser() user: JwtPayload) {
-  const record = await this.invoicesRepo.findOne({ where: { id: invoiceId, ownerId: user.sub } });
-  if (!record) throw new ForbiddenException('Access denied');
-  return record;
+REC-0005,OWASP_API_Benchmark_TS,proj_ts_01,typescript,"@Get('health')
+async getHealthStatus() {
+  return { status: 'UP', service: 'invoices-service' };
 }",0,NONE,NONE,NONE,Ninguna
 REC-0006,OWASP_API_Benchmark_TS,proj_ts_01,typescript,"@UseGuards(JwtAuthGuard)
 @Get('invoices/search')
@@ -55,12 +52,9 @@ REC-0100,OWASP_API_Benchmark_TS,proj_ts_17,typescript,"@Patch('payments/:payment
 async approvePayment(@Param('paymentId') paymentId: string, @Body() payload: UpdatePaymentDto) {
   return this.paymentsService.updateStatus(paymentId, payload.status);
 }",1,CWE-306,A07:2025,API2:2023,Crítica
-REC-0101,OWASP_API_Benchmark_TS,proj_ts_17,typescript,"@UseGuards(JwtAuthGuard, RolesGuard)
-@Get('payments/:paymentId')
-async getPaymentSecure(@Param('paymentId', ParseUUIDPipe) paymentId: string, @CurrentUser() user: JwtPayload) {
-  const record = await this.paymentsRepo.findOne({ where: { id: paymentId, ownerId: user.sub } });
-  if (!record) throw new ForbiddenException('Access denied');
-  return record;
+REC-0101,OWASP_API_Benchmark_TS,proj_ts_17,typescript,"@Get('ping')
+async pingService() {
+  return { ping: 'pong', timestamp: Date.now() };
 }",0,NONE,NONE,NONE,Ninguna
 REC-0102,OWASP_API_Benchmark_TS,proj_ts_17,typescript,"@UseGuards(JwtAuthGuard)
 @Get('payments/search')

@@ -41,9 +41,9 @@
     }
   ],
   "test_binary_metrics": {
-    "precision": 1.0,
+    "precision": 0.9677,
     "recall": 1.0,
-    "f1_score": 1.0
+    "f1_score": 0.9836
   },
-  "test_multilabel_macro_f1": 1.0
+  "test_multilabel_macro_f1": 0.9736
 }

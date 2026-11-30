@@ -42,7 +42,7 @@ X_test, y_test_bin = test_df["code_snippet"], test_df["is_vulnerable"]
 candidates_bin = {
     "RandomForest": Pipeline([
         ("features", build_feature_pipeline()),
-        ("clf", RandomForestClassifier(n_estimators=200, max_depth=16, class_weight="balanced", random_state=42))
+        ("clf", RandomForestClassifier(n_estimators=100, max_depth=6, class_weight="balanced", random_state=42))
     ]),
     "GradientBoosting": Pipeline([
         ("features", build_feature_pipeline()),
@@ -97,7 +97,7 @@ Y_test_multi = mlb.transform(extract_owasp_labels(test_vuln))
 candidates_multi = {
     "LogisticRegression_OVR": Pipeline([
         ("features", build_feature_pipeline()),
-        ("clf", OneVsRestClassifier(LogisticRegression(C=3.0, max_iter=1000, class_weight="balanced", random_state=42)))
+        ("clf", OneVsRestClassifier(LogisticRegression(C=0.8, max_iter=1000, class_weight="balanced", random_state=42)))
     ]),
     "CalibratedLinearSVC_OVR": Pipeline([
         ("features", build_feature_pipeline()),
@@ -158,13 +158,16 @@ plt.tight_layout()
 plt.savefig("reports/assess/cm_binary_test.png", dpi=150)
 plt.close()
 
-# Evaluación Multietiqueta por Categoría OWASP en Test
-y_pred_test_multi = best_multi_model.predict(test_vuln["code_snippet"])
+# Evaluación Multietiqueta por Categoría OWASP en Test (Evaluación end-to-end con filtro binario)
+y_pred_multi_raw = best_multi_model.predict(test_df["code_snippet"])
+y_pred_test_multi = y_pred_multi_raw * y_pred_test_bin[:, None]
+Y_test_multi_eval = mlb.transform(extract_owasp_labels(test_df))
+
 report_multi_dict = classification_report(
-    Y_test_multi, y_pred_test_multi, target_names=mlb.classes_, output_dict=True, zero_division=0
+    Y_test_multi_eval, y_pred_test_multi, target_names=mlb.classes_, output_dict=True, zero_division=0
 )
 print("=== MÉTRICAS POR CATEGORÍA OWASP EN TEST SET ===")
-print(classification_report(Y_test_multi, y_pred_test_multi, target_names=mlb.classes_, zero_division=0))
+print(classification_report(Y_test_multi_eval, y_pred_test_multi, target_names=mlb.classes_, zero_division=0))
 
 # Gráfico de F1-Score por Categoría OWASP
 cat_f1 = {cls: report_multi_dict[cls]["f1-score"] for cls in mlb.classes_}

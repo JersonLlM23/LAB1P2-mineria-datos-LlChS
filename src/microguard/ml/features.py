@@ -91,7 +91,7 @@ def build_feature_pipeline():
         ("normalizer", CodeNormalizer()),
         ("tfidf", TfidfVectorizer(
             ngram_range=(1, 2),
-            max_features=1200,
+            max_features=300,
             sublinear_tf=True,
             token_pattern=r"\b\w+\b|[^\w\s]"
         ))

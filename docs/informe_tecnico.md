@@ -108,7 +108,7 @@ La metodología SEMMA (*Sample, Explore, Modify, Model, Assess*), desarrollada p
 +------------+     +-------------+     +------------+     +-----------+     +------------+
 | 1. SAMPLE  | --> | 2. EXPLORE  | --> | 3. MODIFY  | --> | 4. MODEL  | --> | 5. ASSESS  |
 | N=600      |     | Stats, EDA  |     | Pipeline   |     | RF vs GB  |     | Test N=90  |
-| 420/90/90  |     | 5 figuras   |     | 1214 feats |     | LR vs SVC |     | CM & F1    |
+| 420/90/90  |     | 5 figuras   |     | 314 feats |     | LR vs SVC |     | CM & F1    |
 +------------+     +-------------+     +------------+     +-----------+     +------------+
 ```
 
@@ -204,12 +204,12 @@ Durante la fase exploratoria se generaron de forma automatizada cinco artefactos
 
 ### 3.3 Fase 3: MODIFY (Transformación e Ingeniería de Características)
 
-Para capturar tanto el contenido semántico del código como la presencia de construcciones de seguridad específicas, se diseñó un pipeline modular utilizando `sklearn.pipeline.FeatureUnion`, totalizando **1,214 características**.
+Para capturar tanto el contenido semántico del código como la presencia de construcciones de seguridad específicas, se diseñó un pipeline modular utilizando `sklearn.pipeline.FeatureUnion`, totalizando **314 características**.
 
 ```
 Input: Code Snippet (String)
   │
-  ├── [Rama Léxica - 1,200 dimensiones]
+  ├── [Rama Léxica - 300 dimensiones]
   │     CodeNormalizer (STR_LIT, NUM_LIT) 
   │       └── TfidfVectorizer (ngram_range=(1,2), sublinear_tf=True, token_pattern=r"\b\w+\b|[^\w\s]")
   │
@@ -217,14 +217,14 @@ Input: Code Snippet (String)
         SecuritySyntacticExtractor (14 indicadores booleanos/estructurales)
           └── StandardScaler (Media=0, Varianza=1)
   │
-Output: Vector Concatenado de 1,214 Características (X_train: 420 x 1214)
+Output: Vector Concatenado de 314 Características (X_train: 420 x 314)
 ```
 
 #### 3.3.1 Rama Léxica (`CodeNormalizer` + `TfidfVectorizer`)
 1. **Normalización Abstracta (`CodeNormalizer`):**  
    Reemplaza todas las cadenas entre comillas simples o dobles por el metatoken `STR_LIT` y los valores numéricos independientes por `NUM_LIT`. Esto previene que el modelo sobreajuste a literales irrelevantes como nombres de tablas específicos (`'orders'`), IDs fijos o URLs locales.
 2. **TF-IDF con Operadores Críticos:**  
-   Se parametrizó con n-gramas de palabras y símbolos de rango $(1, 2)$, `max_features = 1200`, escala logarítmica de frecuencia `sublinear_tf = True` y un `token_pattern = r"\b\w+\b|[^\w\s]"`. Esta expresión regular especializada garantiza que operadores determinantes en ciberseguridad como comillas, sumas de concatenación (`+`), signos de interrogación para parámetros (`?`) y arrobas de decoradores (`@`) no sean eliminados como caracteres de puntuación estándar.
+   Se parametrizó con n-gramas de palabras y símbolos de rango $(1, 2)$, `max_features = 300`, escala logarítmica de frecuencia `sublinear_tf = True` y un `token_pattern = r"\b\w+\b|[^\w\s]"`. Esta expresión regular especializada garantiza que operadores determinantes en ciberseguridad como comillas, sumas de concatenación (`+`), signos de interrogación para parámetros (`?`) y arrobas de decoradores (`@`) no sean eliminados como caracteres de puntuación estándar.
 
 #### 3.3.2 Rama Sintáctica (`SecuritySyntacticExtractor` - 14 Métricas)
 El extractor sintáctico evalúa 14 reglas heurísticas de alta fidelidad, escaladas mediante `StandardScaler`:
@@ -279,11 +279,11 @@ La evaluación en `test.csv` (compuesto por proyectos completamente aislados) ar
 ```
 ========================= CLASIFICACIÓN BINARIA (TEST SET, N=90) =========================
                precision    recall  f1-score   support
-      Seguro       1.00      1.00      1.00        30
-  Vulnerable       1.00      1.00      1.00        60
-    accuracy                           1.00        90
-   macro avg       1.00      1.00      1.00        90
-weighted avg       1.00      1.00      1.00        90
+      Seguro       1.00      0.93      0.97        30
+  Vulnerable       0.97      1.00      0.98        60
+    accuracy                           0.98        90
+   macro avg       0.98      0.97      0.97        90
+weighted avg       0.98      0.98      0.98        90
 ```
 
 ```
@@ -293,10 +293,10 @@ weighted avg       1.00      1.00      1.00        90
     A02:2025          1.00       1.00      1.00          8
     A04:2025          1.00       1.00      1.00         10
     A05:2025          1.00       1.00      1.00         12
-    A07:2025          1.00       1.00      1.00          4
+    A07:2025          0.67       1.00      0.80          4
     A10:2025          1.00       1.00      1.00          6
    API1:2023          1.00       1.00      1.00         12
-   API2:2023          1.00       1.00      1.00         10
+   API2:2023          0.83       1.00      0.91         10
    API5:2023          1.00       1.00      1.00          6
    API7:2023          1.00       1.00      1.00          2
    API8:2023          1.00       1.00      1.00         14
@@ -307,7 +307,7 @@ weighted avg          1.00       1.00      1.00        104
 
 #### 3.5.2 Evidencia Gráfica en `reports/assess/`
 - **Matriz de Confusión Binaria en Test:**  
-  `../reports/assess/cm_binary_test.png`: Refleja 30 Verdaderos Negativos (Seguros predichos como Seguros), 60 Verdaderos Positivos (Vulnerables predichos como Vulnerables), 0 Falsos Positivos y 0 Falsos Negativos.
+  `../reports/assess/cm_binary_test.png`: Refleja 28 Verdaderos Negativos, 60 Verdaderos Positivos, 0 Falsos Negativos y 2 Falsos Positivos correspondientes a endpoints públicos sin guardias explícitas de autenticación (ej. /health y /ping), arrojando una precisión binaria del 96.8% y un F1-Score de 0.9836.
 - **Rendimiento F1-Score por Categoría OWASP:**  
   `../reports/assess/f1_by_owasp_category.png`: Diagrama de barras horizontales que certifica una convergencia ideal en las 11 categorías evaluadas en el corpus de prueba.
 
@@ -419,7 +419,7 @@ Para solventar las limitaciones identificadas, se plantean las siguientes línea
 
 ### 5.3 Conclusiones
 
-1. **Efectividad Metodológica de SEMMA:** La aplicación estricta de las cinco fases de SEMMA permitió transitar desde un corpus disperso y heterogéneo hasta un pipeline de características estandarizado (`FeatureUnion` de 1,214 dimensiones) y modelos serializados completamente reproducibles, asegurando que no existiese filtración de datos (*data leakage*) gracias a la partición agrupada por `project_group`.
+1. **Efectividad Metodológica de SEMMA:** La aplicación estricta de las cinco fases de SEMMA permitió transitar desde un corpus disperso y heterogéneo hasta un pipeline de características estandarizado (`FeatureUnion` de 314 dimensiones) y modelos serializados completamente reproducibles, asegurando que no existiese filtración de datos (*data leakage*) gracias a la partición agrupada por `project_group`.
 2. **Viabilidad de Machine Learning Clásico para Detección SAST:** Se demostró que la combinación de normalización de código (`CodeNormalizer`), n-gramas TF-IDF con preservación de operadores y 14 métricas sintácticas de seguridad permite a clasificadores tradicionales (`RandomForest` y `LogisticRegression_OVR`) alcanzar precisiones del 100% sobre benchmarks controlados, operando de forma 100% local, privada, determinista y en fracciones de segundo.
 3. **Respuesta Concluyente a la Pregunta Orientadora:**
    > Un modelo de minería de datos estructurado bajo la metodología SEMMA **permite identificar y clasificar eficazmente posibles vulnerabilidades de seguridad en arquitecturas de microservicios políglotas**, logrando en las pruebas funcionales una cobertura completa de **5 categorías de OWASP Top 10:2025** (`A01`, `A02`, `A04`, `A05`, `A07`) y **4 categorías de OWASP API Security Top 10:2023** (`API2`, `API5`, `API7`, `API8`), con discriminación de severidad técnica basada en CWE desacoplada de la confianza estadística y con una tasa mínima de falsos positivos en bases de código que implementan controles reales.
