@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Reporte de Seguridad MicroGuard - demo-vuln-microservices</title>
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; margin: 24px; background: #f4f6f9; color: #1f2937; }
+  .header { background: #1e293b; color: #fff; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+  .cards { display: flex; gap: 16px; margin-bottom: 20px; }
+  .card { background: #fff; padding: 16px; border-radius: 8px; flex: 1; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  .card h3 { margin: 0; font-size: 13px; color: #64748b; text-transform: uppercase; }
+  .card p { margin: 8px 0 0; font-size: 26px; font-weight: bold; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  th, td { padding: 12px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 13px; vertical-align: top; }
+  th { background: #334155; color: #fff; }
+  .badge { padding: 3px 8px; border-radius: 4px; font-weight: bold; font-size: 11px; color: #fff; }
+  .Crítica { background: #dc2626; } .Alta { background: #ea580c; } .Media { background: #d97706; } .Baja { background: #2563eb; }
+  pre { background: #0f172a; color: #e2e8f0; padding: 8px; border-radius: 4px; overflow-x: auto; font-size: 11px; max-width: 360px; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>MICROGUARD SECURITY SCAN</h1>
+    <p>Proyecto: <strong>demo-vuln-microservices</strong> | Fecha: 2026-11-30 14:40:39 | Estándares: owasp2025, api2023</p>
+  </div>
+  <div class="cards">
+    <div class="card"><h3>Microservicios</h3><p>2</p></div>
+    <div class="card"><h3>Archivos Analizados</h3><p>3</p></div>
+    <div class="card"><h3>Hallazgos Potenciales</h3><p>16</p></div>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th><th>Servicio / Archivo</th><th>Estándares OWASP / CWE</th><th>Problema y Evidencia</th><th>Confianza / Severidad</th><th>Recomendación</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+      <tr>
+        <td><strong>HALLAZGO-001</strong><br><small>Requiere verificación</small></td>
+        <td><strong>auth-user-service</strong><br>auth-user-service/src/users.controller.ts<br>Línea: 1</td>
+        <td>
+          <div><strong>Web:</strong> A01:2025</div>
+          <div><strong>API:</strong> API7:2023</div>
+          <div><strong>CWE:</strong> CWE-639</div>
+        </td>
+        <td><strong>Authorization Bypass Through User-Controlled Key (IDOR/BOLA)</strong><pre>// @ts-nocheck
+@Get('orders/:orderId')
+async getOrder(@Param('orderId') orderId: string) {
+  return this.ordersRepo.findOne({ where: { id: orderId } });
+}
+
+@Delete('admin/orders/:orderId')
+async forceDelete(@Param('orderId') orderId: string) {
+  await this.ordersService.hardDelet</pre></td>
+        <td>Confianza ML: <strong>0.99</strong><br><br><span class="badge Alta">Alta</span><br><small>Severidad Alta determinada por impacto técnico de CWE-639 (desacoplada de la confianza estadística).</small></td>
+        <td>Validar explícitamente que el ID del recurso pertenezca al usuario autenticado (ej. req.user.sub o Principal) antes de devolver o modificar datos.</td>
+      </tr>
+      
+      <tr>
+        <td><strong>HALLAZGO-002</strong><br><small>Requiere verificación</small></td>
+        <td><strong>auth-user-service</strong><br>auth-user-service/src/users.controller.ts<br>Línea: 1</td>
+        <td>
+          <div><strong>Web:</strong> A01:2025</div>
+          <div><strong>API:</strong> API7:2023</div>
+          <div><strong>CWE:</strong> CWE-639</div>
+        </td>
+        <td><strong>Authorization Bypass Through User-Controlled Key (IDOR/BOLA)</strong><pre>// @ts-nocheck
+@Get('orders/:orderId')
+async getOrder(@Param('orderId') orderId: string) {
+  return this.ordersRepo.findOne({ where: { id: orderId } });
+}
+
+@Delete('admin/orders/:orderId')
+async forceDelete(@Param('orderId') orderId: string) {
+  await this.ordersService.hardDelet</pre></td>
+        <td>Confianza ML: <strong>0.99</strong><br><br><span class="badge Alta">Alta</span><br><small>Severidad Alta determinada por impacto técnico de CWE-639 (desacoplada de la confianza estadística).</small></td>
+        <td>Validar explícitamente que el ID del recurso pertenezca al usuario autenticado (ej. req.user.sub o Principal) antes de devolver o modificar datos.</td>
+      </tr>
+      
+      <tr>
+        <td><strong>HALLAZGO-003</strong><br><small>Requiere verificación</small></td>
+        <td><strong>auth-user-service</strong><br>auth-user-service/src/users.controller.ts<br>Línea: 5</td>
+        <td>
+          <div><strong>Web:</strong> A01:2025</div>
+          <div><strong>API:</strong> API7:2023</div>
+          <div><strong>CWE:</strong> CWE-639</div>
+        </td>
+        <td><strong>Authorization Bypass Through User-Controlled Key (IDOR/BOLA)</strong><pre>}
+
+@Delete('admin/orders/:orderId')
+async forceDelete(@Param('orderId') orderId: string) {
+  await this.ordersService.hardDelete(orderId);
+  return { deleted: true };
+}
+
+@Post('orders/webhook-test')
+async testWebhook(@Body('callbackUrl') callbackUrl: string) {
+  const response = </pre></td>
+        <td>Confianza ML: <strong>0.93</strong><br><br><span class="badge Alta">Alta</span><br><small>Severidad Alta determinada por impacto técnico de CWE-639 (desacoplada de la confianza estadística).</small></td>
+        <td>Validar explícitamente que el ID del recurso pertenezca al usuario autenticado (ej. req.user.sub o Principal) antes de devolver o modificar datos.</td>
+      </tr>
+      
+      <tr>
+        <td><strong>HALLAZGO-004</strong><br><small>Requiere verificación</small></td>
+        <td><strong>auth-user-service</strong><br>auth-user-service/src/users.controller.ts<br>Línea: 6</td>
+        <td>
+          <div><strong>Web:</strong> A01:2025</div>
+          <div><strong>API:</strong> API7:2023</div>
+          <div><strong>CWE:</strong> CWE-639</div>
+        </td>
+        <td><strong>Authorization Bypass Through User-Controlled Key (IDOR/BOLA)</strong><pre>@Delete('admin/orders/:orderId')
+async forceDelete(@Param('orderId') orderId: string) {
+  await this.ordersService.hardDelete(orderId);
+  return { deleted: true };
+}
+
+@Post('orders/webhook-test')
+async testWebhook(@Body('callbackUrl') callbackUrl: string) {
+  const response = awa</pre></td>
+        <td>Confianza ML: <strong>0.94</strong><br><br><span class="badge Alta">Alta</span><br><small>Severidad Alta determinada por impacto técnico de CWE-639 (desacoplada de la confianza estadística).</small></td>
+        <td>Validar explícitamente que el ID del recurso pertenezca al usuario autenticado (ej. req.user.sub o Principal) antes de devolver o modificar datos.</td>
+      </tr>
+      
+      <tr>
+        <td><strong>HALLAZGO-005</strong><br><small>Requiere verificación</small></td>
+        <td><strong>auth-user-service</strong><br>auth-user-service/src/users.controller.ts<br>Línea: 11</td>
+        <td>
+          <div><strong>Web:</strong> A01:2025</div>
+          <div><strong>API:</strong> API7:2023</div>
+          <div><strong>CWE:</strong> CWE-639</div>
+        </td>
+        <td><strong>Authorization Bypass Through User-Controlled Key (IDOR/BOLA)</strong><pre>}
+
+@Post('orders/webhook-test')
+async testWebhook(@Body('callbackUrl') callbackUrl: string) {
+  const response = await axios.post(callbackUrl, { event: 'sync' });
+  return { status: response.status };
+}
+
+@UseGuards(JwtAuthGuard)
+@Get('invoices/:invoiceId')
+async getInvoiceById(@P</pre></td>
+        <td>Confianza ML: <strong>0.93</strong><br><br><span class="badge Alta">Alta</span><br><small>Severidad Alta determinada por impacto técnico de CWE-639 (desacoplada de la confianza estadística).</small></td>
+        <td>Validar explícitamente que el ID del recurso pertenezca al usuario autenticado (ej. req.user.sub o Principal) antes de devolver o modificar datos.</td>
+      </tr>
+      
+      <tr>
+        <td><strong>HALLAZGO-006</strong><br><small>Requiere verificación</small></td>
+        <td><strong>auth-user-service</strong><br>auth-user-service/src/users.controller.ts<br>Línea: 12</td>
+        <td>
+          <div><strong>Web:</strong> A01:2025</div>
+          <div><strong>API:</strong> API7:2023</div>
+          <div><strong>CWE:</strong> CWE-639</div>
+        </td>
+        <td><strong>Authorization Bypass Through User-Controlled Key (IDOR/BOLA)</strong><pre>@Post('orders/webhook-test')
+async testWebhook(@Body('callbackUrl') callbackUrl: string) {
+  const response = await axios.post(callbackUrl, { event: 'sync' });
+  return { status: response.status };
+}
+
+@UseGuards(JwtAuthGuard)
+@Get('invoices/:invoiceId')
+async getInvoiceById(@Para</pre></td>
+        <td>Confianza ML: <strong>0.93</strong><br><br><span class="badge Alta">Alta</span><br><small>Severidad Alta determinada por impacto técnico de CWE-639 (desacoplada de la confianza estadística).</small></td>
+        <td>Validar explícitamente que el ID del recurso pertenezca al usuario autenticado (ej. req.user.sub o Principal) antes de devolver o modificar datos.</td>
+      </tr>
+      
+      <tr>
+        <td><strong>HALLAZGO-007</strong><br><small>Requiere verificación</small></td>
+        <td><strong>auth-user-service</strong><br>auth-user-service/src/users.controller.ts<br>Línea: 18</td>
+        <td>
+          <div><strong>Web:</strong> A01:2025</div>
+          <div><strong>API:</strong> API5:2023</div>
+          <div><strong>CWE:</strong> CWE-285</div>
+        </td>
+        <td><strong>Improper Authorization (BFLA)</strong><pre>@UseGuards(JwtAuthGuard)
+@Get('invoices/:invoiceId')
+async getInvoiceById(@Param('invoiceId') invoiceId: string) {
+  const record = await this.invoicesRepo.findOne({ where: { id: invoiceId } });
+  if (!record) throw new NotFoundException('Invoice not found');
+  return record;
+}
+
+</pre></td>
+        <td>Confianza ML: <strong>0.88</strong><br><br><span class="badge Alta">Alta</span><br><small>Severidad Alta determinada por impacto técnico de CWE-285 (desacoplada de la confianza estadística).</small></td>
+        <td>Aplicar guards o anotaciones de control de acceso basado en roles (@Roles, @PreAuthorize) en todos los endpoints administrativos o sensibles.</td>
+      </tr>
+      
+      <tr>
+        <td><strong>HALLAZGO-008</strong><br><small>Requiere verificación</small></td>
+        <td><strong>auth-user-service</strong><br>auth-user-service/src/users.controller.ts<br>Línea: 19</td>
+        <td>
+          <div><strong>Web:</strong> A01:2025</div>
+          <div><strong>API:</strong> API5:2023</div>
+          <div><strong>CWE:</strong> CWE-285</div>
+        </td>
+        <td><strong>Improper Authorization (BFLA)</strong><pre>@UseGuards(JwtAuthGuard)
+@Get('invoices/:invoiceId')
+async getInvoiceById(@Param('invoiceId') invoiceId: string) {
+  const record = await this.invoicesRepo.findOne({ where: { id: invoiceId } });
+  if (!record) throw new NotFoundException('Invoice not found');
+  return record;
+}
+
+</pre></td>
+        <td>Confianza ML: <strong>0.89</strong><br><br><span class="badge Alta">Alta</span><br><small>Severidad Alta determinada por impacto técnico de CWE-285 (desacoplada de la confianza estadística).</small></td>
+        <td>Aplicar guards o anotaciones de control de acceso basado en roles (@Roles, @PreAuthorize) en todos los endpoints administrativos o sensibles.</td>
+      </tr>
+      
+      <tr>
+        <td><strong>HALLAZGO-009</strong><br><small>Requiere verificación</small></td>
+        <td><strong>auth-user-service</strong><br>auth-user-service/src/users.controller.ts<br>Línea: 25</td>
+        <td>
+          <div><strong>Web:</strong> A01:2025</div>
+          <div><strong>API:</strong> API5:2023</div>
+          <div><strong>CWE:</strong> CWE-285</div>
+        </td>
+        <td><strong>Improper Authorization (BFLA)</strong><pre>}
+
+@Delete('admin/invoices/:invoiceId')
+async forceDeleteInvoice(@Param('invoiceId') invoiceId: string) {
+  await this.invoicesService.hardDelete(invoiceId);
+  return { deleted: true, target: invoiceId };
+}
+
+@Patch('invoices/:invoiceId/approve')
+async approveInvoice(@Param('invoi</pre></td>
+        <td>Confianza ML: <strong>0.98</strong><br><br><span class="badge Alta">Alta</span><br><small>Severidad Alta determinada por impacto técnico de CWE-285 (desacoplada de la confianza estadística).</small></td>
+        <td>Aplicar guards o anotaciones de control de acceso basado en roles (@Roles, @PreAuthorize) en todos los endpoints administrativos o sensibles.</td>
+      </tr>
+      
+      <tr>
+        <td><strong>HALLAZGO-010</strong><br><small>Requiere verificación</small></td>
+        <td><strong>auth-user-service</strong><br>auth-user-service/src/users.controller.ts<br>Línea: 26</td>
+        <td>
+          <div><strong>Web:</strong> A01:2025</div>
+          <div><strong>API:</strong> API5:2023</div>
+          <div><strong>CWE:</strong> CWE-285</div>
+        </td>
+        <td><strong>Improper Authorization (BFLA)</strong><pre>@Delete('admin/invoices/:invoiceId')
+async forceDeleteInvoice(@Param('invoiceId') invoiceId: string) {
+  await this.invoicesService.hardDelete(invoiceId);
+  return { deleted: true, target: invoiceId };
+}
+
+@Patch('invoices/:invoiceId/approve')
+async approveInvoice(@Param('invoiceI</pre></td>
+        <td>Confianza ML: <strong>0.98</strong><br><br><span class="badge Alta">Alta</span><br><small>Severidad Alta determinada por impacto técnico de CWE-285 (desacoplada de la confianza estadística).</small></td>
+        <td>Aplicar guards o anotaciones de control de acceso basado en roles (@Roles, @PreAuthorize) en todos los endpoints administrativos o sensibles.</td>
+      </tr>
+      
+      <tr>
+        <td><strong>HALLAZGO-011</strong><br><small>Requiere verificación</small></td>
+        <td><strong>auth-user-service</strong><br>auth-user-service/src/users.controller.ts<br>Línea: 31</td>
+        <td>
+          <div><strong>Web:</strong> A07:2025</div>
+          <div><strong>API:</strong> API2:2023</div>
+          <div><strong>CWE:</strong> CWE-306</div>
+        </td>
+        <td><strong>Missing Authentication for Critical Function</strong><pre>}
+
+@Patch('invoices/:invoiceId/approve')
+async approveInvoice(@Param('invoiceId') invoiceId: string, @Body() payload: UpdateInvoiceDto) {
+  return this.invoicesService.updateStatus(invoiceId, payload.status);
+}</pre></td>
+        <td>Confianza ML: <strong>1.0</strong><br><br><span class="badge Crítica">Crítica</span><br><small>Severidad Crítica determinada por impacto técnico de CWE-306 (desacoplada de la confianza estadística).</small></td>
+        <td>Proteger los endpoints que exponen o alteran información mediante middlewares de autenticación JWT/OAuth2 verificados.</td>
+      </tr>
+      
+      <tr>
+        <td><strong>HALLAZGO-012</strong><br><small>Requiere verificación</small></td>
+        <td><strong>auth-user-service</strong><br>auth-user-service/src/users.controller.ts<br>Línea: 32</td>
+        <td>
+          <div><strong>Web:</strong> A07:2025</div>
+          <div><strong>API:</strong> API2:2023</div>
+          <div><strong>CWE:</strong> CWE-306</div>
+        </td>
+        <td><strong>Missing Authentication for Critical Function</strong><pre>@Patch('invoices/:invoiceId/approve')
+async approveInvoice(@Param('invoiceId') invoiceId: string, @Body() payload: UpdateInvoiceDto) {
+  return this.invoicesService.updateStatus(invoiceId, payload.status);
+}</pre></td>
+        <td>Confianza ML: <strong>1.0</strong><br><br><span class="badge Crítica">Crítica</span><br><small>Severidad Crítica determinada por impacto técnico de CWE-306 (desacoplada de la confianza estadística).</small></td>
+        <td>Proteger los endpoints que exponen o alteran información mediante middlewares de autenticación JWT/OAuth2 verificados.</td>
+      </tr>
+      
+      <tr>
+        <td><strong>HALLAZGO-013</strong><br><small>Requiere verificación</small></td>
+        <td><strong>order-billing-service</strong><br>order-billing-service/Dockerfile<br>Línea: 1</td>
+        <td>
+          <div><strong>Web:</strong> A02:2025</div>
+          <div><strong>API:</strong> API8:2023</div>
+          <div><strong>CWE:</strong> CWE-16</div>
+        </td>
+        <td><strong>Configuration / Security Misconfiguration</strong><pre>FROM eclipse-temurin:21-jdk
+WORKDIR /opt/order-service
+COPY target/order.jar app.jar
+USER root
+EXPOSE 8080 5005
+ENTRYPOINT ["java", "-jar", "app.jar"]
+</pre></td>
+        <td>Confianza ML: <strong>0.9</strong><br><br><span class="badge Media">Media</span><br><small>Severidad Media determinada por impacto técnico de CWE-16 (desacoplada de la confianza estadística).</small></td>
+        <td>Restringir orígenes CORS permitidos, deshabilitar modos de depuración en producción y limitar puertos expuestos en contenedores.</td>
+      </tr>
+      
+      <tr>
+        <td><strong>HALLAZGO-014</strong><br><small>Requiere verificación</small></td>
+        <td><strong>order-billing-service</strong><br>order-billing-service/src/OrderController.java<br>Línea: 1</td>
+        <td>
+          <div><strong>Web:</strong> A05:2025</div>
+          
+          <div><strong>CWE:</strong> CWE-89</div>
+        </td>
+        <td><strong>SQL Injection</strong><pre>@GetMapping("/api/orders/filter")
+public List<Order> filterOrders(@RequestParam String code) {
+    String query = "SELECT * FROM orders WHERE tracking_code = '" + code + "'";
+    return jdbcTemplate.query(query, new BeanPropertyRowMapper<>(Order.class));
+}
+
+public String hashOrde</pre></td>
+        <td>Confianza ML: <strong>0.99</strong><br><br><span class="badge Crítica">Crítica</span><br><small>Severidad Crítica determinada por impacto técnico de CWE-89 (desacoplada de la confianza estadística).</small></td>
+        <td>Utilizar consultas parametrizadas, PreparedStatements o métodos seguros del ORM en lugar de concatenar entradas del usuario en cadenas SQL.</td>
+      </tr>
+      
+      <tr>
+        <td><strong>HALLAZGO-015</strong><br><small>Requiere verificación</small></td>
+        <td><strong>order-billing-service</strong><br>order-billing-service/src/OrderController.java<br>Línea: 1</td>
+        <td>
+          <div><strong>Web:</strong> A05:2025</div>
+          
+          <div><strong>CWE:</strong> CWE-89</div>
+        </td>
+        <td><strong>SQL Injection</strong><pre>@GetMapping("/api/orders/filter")
+public List<Order> filterOrders(@RequestParam String code) {
+    String query = "SELECT * FROM orders WHERE tracking_code = '" + code + "'";
+    return jdbcTemplate.query(query, new BeanPropertyRowMapper<>(Order.class));
+}
+
+public String hashOrde</pre></td>
+        <td>Confianza ML: <strong>0.99</strong><br><br><span class="badge Crítica">Crítica</span><br><small>Severidad Crítica determinada por impacto técnico de CWE-89 (desacoplada de la confianza estadística).</small></td>
+        <td>Utilizar consultas parametrizadas, PreparedStatements o métodos seguros del ORM en lugar de concatenar entradas del usuario en cadenas SQL.</td>
+      </tr>
+      
+      <tr>
+        <td><strong>HALLAZGO-016</strong><br><small>Requiere verificación</small></td>
+        <td><strong>order-billing-service</strong><br>order-billing-service/src/OrderController.java<br>Línea: 5</td>
+        <td>
+          <div><strong>Web:</strong> A04:2025</div>
+          
+          <div><strong>CWE:</strong> CWE-798</div>
+        </td>
+        <td><strong>Use of Hard-coded Credentials</strong><pre>}
+
+public String hashOrderToken(String rawToken) throws Exception {
+    MessageDigest md = MessageDigest.getInstance("MD5");
+    return HexFormat.of().formatHex(md.digest(rawToken.getBytes()));
+}</pre></td>
+        <td>Confianza ML: <strong>0.94</strong><br><br><span class="badge Crítica">Crítica</span><br><small>Severidad Crítica determinada por impacto técnico de CWE-798 (desacoplada de la confianza estadística).</small></td>
+        <td>Mover secretos, contraseñas y claves JWT a variables de entorno seguras o gestores de secretos; nunca incluirlas en código ni YAML.</td>
+      </tr>
+      
+    </tbody>
+  </table>
+</body>
+</html>
